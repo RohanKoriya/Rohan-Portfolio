@@ -76,7 +76,7 @@ export default function ThemeToggle() {
         <Moon
           size={18}
           strokeWidth={1.75}
-          className="transition-all duration-200 group-hover:-rotate-12 group-hover:scale-110 group-hover:fill-current"
+          className="transition-all duration-200 group-hover:-rotate-12 group-hover:scale-110"
         />
       )}
     </button>

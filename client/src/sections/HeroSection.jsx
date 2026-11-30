@@ -10,7 +10,7 @@ import {
 
 import { RESUME_FILE } from "../data/Site.js";
 import { toast } from "sonner";
-import { Check, MapPin, Eye } from "lucide-react";
+import { Check, MapPin, FileText } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1];
 const EMAIL = "koriyarohan123@gmail.com";
@@ -333,15 +333,15 @@ export default function HeroSection({ ready = true }) {
           >
             {/* View resume | download (single split button) */}
             <div className="flex items-stretch justify-center w-full sm:w-auto">
-              <Tip label="Open in new tab" className="flex-1 sm:flex-none">
+              <Tip label="View Resume" className="flex-1 sm:flex-none">
                 <a
                   href={RESUME_FILE}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-full gap-2 px-5 text-sm font-medium transition-colors duration-200 h-11 rounded-l-xl bg-ink text-canvas hover:bg-ink/90 dark:bg-ink-dark dark:text-canvas-dark dark:hover:bg-ink-dark/90"
+                  className="inline-flex items-center justify-center w-full h-10 gap-2 px-5 text-sm font-medium transition-colors duration-200 rounded-l-xl bg-ink text-canvas hover:bg-ink/90 dark:bg-ink-dark dark:text-canvas-dark dark:hover:bg-ink-dark/90"
                 >
-                  <Eye size={16} strokeWidth={2} className="shrink-0" />
-                  <span>View resume</span>
+                  <FileText size={16} strokeWidth={2} className="shrink-0" />
+                  <span>Resume</span>
                 </a>
               </Tip>
 
@@ -358,7 +358,7 @@ export default function HeroSection({ ready = true }) {
                       downloadRef.current?.startAnimation();
                   }}
                   onMouseLeave={() => downloadRef.current?.stopAnimation()}
-                  className="inline-flex items-center justify-center transition-colors duration-200 border-l h-11 w-11 rounded-r-xl border-canvas/25 bg-ink text-canvas hover:bg-ink/90 dark:border-canvas-dark/25 dark:bg-ink-dark dark:text-canvas-dark dark:hover:bg-ink-dark/90"
+                  className="inline-flex items-center justify-center h-10 transition-colors duration-200 border-l w-11 rounded-r-xl border-canvas/25 bg-ink text-canvas hover:bg-ink/90 dark:border-canvas-dark/25 dark:bg-ink-dark dark:text-canvas-dark dark:hover:bg-ink-dark/90"
                 >
                   <span className="relative grid w-4 h-4 place-items-center">
                     <AnimatePresence mode="wait" initial={false}>

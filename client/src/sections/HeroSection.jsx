@@ -333,7 +333,7 @@ export default function HeroSection({ ready = true }) {
           >
             {/* View resume | download (single split button) */}
             <div className="flex items-stretch justify-center w-full sm:w-auto">
-              <Tip label="View Resume" className="flex-1 sm:flex-none">
+              <Tip label="View resume" className="flex-1 sm:flex-none">
                 <a
                   href={RESUME_FILE}
                   target="_blank"

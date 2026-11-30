@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
-import Button from "../components/ui/Button.jsx";
 import {
   GithubIcon,
   LinkedinIcon,
@@ -11,7 +10,7 @@ import {
 
 import { RESUME_FILE } from "../data/Site.js";
 import { toast } from "sonner";
-import { Check, MapPin } from "lucide-react";
+import { Check, MapPin, Eye } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1];
 const EMAIL = "koriyarohan123@gmail.com";
@@ -84,6 +83,46 @@ function SocialLink({
               text-[11px] font-medium text-canvas shadow-sm
               dark:bg-ink-dark dark:text-canvas-dark
             "
+          >
+            {label}
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+const TIP_CLASS =
+  "pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 " +
+  "whitespace-nowrap rounded-md bg-ink px-2.5 py-1 font-mono " +
+  "text-[11px] font-medium text-canvas shadow-sm " +
+  "dark:bg-ink-dark dark:text-canvas-dark";
+
+/* Wraps any element with a hover/focus tooltip */
+function Tip({ label, children, className = "" }) {
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+
+  return (
+    <div
+      className={`relative flex items-center justify-center ${className}`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
+      onBlur={() => setFocused(false)}
+    >
+      {children}
+
+      <AnimatePresence>
+        {(hovered || focused) && (
+          <motion.span
+            aria-hidden="true"
+            style={{ x: "-50%" }}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 4 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
+            className={TIP_CLASS}
           >
             {label}
           </motion.span>
@@ -272,65 +311,69 @@ export default function HeroSection({ ready = true }) {
             {...fade(0.72)}
             className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6 mt-9"
           >
-            {/* Primary Resume Download Button */}
-            <Button
-              as="a"
-              href={RESUME_FILE}
-              download
-              variant="primary"
-              className="w-full sm:w-auto"
-              onClick={() => setResumeDownloaded(true)}
-              onMouseEnter={() => {
-                if (!resumeDownloaded) {
-                  downloadRef.current?.startAnimation();
-                }
-              }}
-              onMouseLeave={() => downloadRef.current?.stopAnimation()}
-            >
-              <span className="relative grid w-4 h-4 shrink-0 place-items-center">
-                <AnimatePresence mode="wait" initial={false}>
-                  {resumeDownloaded ? (
-                    <motion.span
-                      key="success"
-                      initial={{ opacity: 0, scale: 0.5, y: 3 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.7, y: -2 }}
-                      transition={{
-                        type: "spring",
-                        stiffness: 450,
-                        damping: 20,
-                      }}
-                      className="absolute inset-0 grid place-items-center text-signal"
-                    >
-                      <Check size={17} strokeWidth={3} />
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="download"
-                      initial={{ opacity: 0, scale: 0.7, y: -3 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.6, y: -3 }}
-                      transition={{ duration: 0.18 }}
-                      className="absolute inset-0 grid place-items-center"
-                    >
-                      <DownloadIcon ref={downloadRef} size={16} />
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </span>
-
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={resumeDownloaded ? "downloaded" : "default"}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -3 }}
-                  transition={{ duration: 0.18 }}
+            {/* View resume | download (single split button) */}
+            <div className="flex items-stretch justify-center w-full sm:w-auto">
+              <Tip label="Open in new tab" className="flex-1 sm:flex-none">
+                <a
+                  href={RESUME_FILE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center w-full gap-2 px-5 text-sm font-medium transition-colors duration-200 h-11 rounded-l-xl bg-ink text-canvas hover:bg-ink/90 dark:bg-ink-dark dark:text-canvas-dark dark:hover:bg-ink-dark/90"
                 >
-                  {resumeDownloaded ? "Resume downloaded" : "Download resume"}
-                </motion.span>
-              </AnimatePresence>
-            </Button>
+                  <Eye size={16} strokeWidth={2} className="shrink-0" />
+                  <span>View resume</span>
+                </a>
+              </Tip>
+
+              <Tip
+                label={resumeDownloaded ? "✓ Downloaded" : "Download resume"}
+              >
+                <a
+                  href={RESUME_FILE}
+                  download
+                  aria-label="Download resume"
+                  onClick={() => setResumeDownloaded(true)}
+                  onMouseEnter={() => {
+                    if (!resumeDownloaded)
+                      downloadRef.current?.startAnimation();
+                  }}
+                  onMouseLeave={() => downloadRef.current?.stopAnimation()}
+                  className="inline-flex items-center justify-center transition-colors duration-200 border-l h-11 w-11 rounded-r-xl border-canvas/25 bg-ink text-canvas hover:bg-ink/90 dark:border-canvas-dark/25 dark:bg-ink-dark dark:text-canvas-dark dark:hover:bg-ink-dark/90"
+                >
+                  <span className="relative grid w-4 h-4 place-items-center">
+                    <AnimatePresence mode="wait" initial={false}>
+                      {resumeDownloaded ? (
+                        <motion.span
+                          key="success"
+                          initial={{ opacity: 0, scale: 0.5 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.7 }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 450,
+                            damping: 20,
+                          }}
+                          className="absolute inset-0 grid place-items-center text-signal"
+                        >
+                          <Check size={17} strokeWidth={3} />
+                        </motion.span>
+                      ) : (
+                        <motion.span
+                          key="download"
+                          initial={{ opacity: 0, scale: 0.7 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.6 }}
+                          transition={{ duration: 0.18 }}
+                          className="absolute inset-0 grid place-items-center"
+                        >
+                          <DownloadIcon ref={downloadRef} size={16} />
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </span>
+                </a>
+              </Tip>
+            </div>
 
             {/* Social links & Email copy */}
             <div className="flex items-center justify-center gap-1 sm:gap-2">

@@ -15,11 +15,11 @@ const iconButton =
 /* Small label that appears on hover or keyboard focus of the link before it */
 const tooltip =
   "pointer-events-none absolute bottom-full right-0 z-20 mb-2 translate-y-1 whitespace-nowrap " +
-  "rounded-md border border-line bg-canvas px-2.5 py-1 text-[11px] font-medium text-ink opacity-0 " +
+  "rounded-md bg-ink px-2.5 py-1 font-mono text-[11px] font-medium text-canvas opacity-0 shadow-sm " +
   "transition duration-150 " +
   "peer-hover:translate-y-0 peer-hover:opacity-100 " +
   "peer-focus-visible:translate-y-0 peer-focus-visible:opacity-100 " +
-  "dark:border-line-dark dark:bg-canvas-dark dark:text-ink-dark";
+  "dark:bg-ink-dark dark:text-canvas-dark";
 
 function IconLink({ label, tip, href, Icon, iconRef }) {
   return (

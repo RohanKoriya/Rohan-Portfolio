@@ -49,11 +49,12 @@ function SocialLink({
         rel="noopener noreferrer"
         aria-label={label}
         className={SOCIAL_CLASS}
-        onMouseEnter={() => {
+        onPointerEnter={(e) => {
+          if (e.pointerType !== "mouse") return;
           setHovered(label);
           iconRef.current?.startAnimation();
         }}
-        onMouseLeave={() => {
+        onPointerLeave={() => {
           setHovered(null);
           iconRef.current?.stopAnimation();
         }}
@@ -103,11 +104,30 @@ function Tip({ label, children, className = "" }) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
 
+  /* Reset when coming back from the new tab or the download */
+  useEffect(() => {
+    const reset = () => {
+      setHovered(false);
+      setFocused(false);
+    };
+
+    document.addEventListener("visibilitychange", reset);
+    window.addEventListener("pageshow", reset);
+
+    return () => {
+      document.removeEventListener("visibilitychange", reset);
+      window.removeEventListener("pageshow", reset);
+    };
+  }, []);
+
   return (
     <div
       className={`relative flex items-center justify-center ${className}`}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") setHovered(true);
+      }}
+      onPointerLeave={() => setHovered(false)}
+      onPointerCancel={() => setHovered(false)}
       onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
       onBlur={() => setFocused(false)}
     >
@@ -396,11 +416,12 @@ export default function HeroSection({ ready = true }) {
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
                   className={`${SOCIAL_CLASS} cursor-pointer`}
-                  onMouseEnter={() => {
+                  onPointerEnter={(e) => {
+                    if (e.pointerType !== "mouse") return;
                     setEmailHovered(true);
                     emailIconRef.current?.startAnimation();
                   }}
-                  onMouseLeave={() => {
+                  onPointerLeave={() => {
                     setEmailHovered(false);
                     emailIconRef.current?.stopAnimation();
                   }}
